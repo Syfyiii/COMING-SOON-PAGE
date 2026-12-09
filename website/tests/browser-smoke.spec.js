@@ -1,6 +1,32 @@
 import { test, expect } from '@playwright/test'
 import { inquiryEndpoint } from '../src/inquiry-config.js'
 
+test('the mobile Vault opens the protected review and Back returns to the directory', async ({
+  page,
+}) => {
+  const reviewOrigin = 'https://fwj-private-review.vercel.app/'
+  // Exercise the Pages handoff without contacting the private host in CI.
+  await page.route(reviewOrigin, (route) =>
+    route.fulfill({ contentType: 'text/html', body: '<title>Portfolio host</title>' }),
+  )
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Open navigation' }).click()
+  await page.getByRole('navigation', { name: 'Mobile navigation' })
+    .getByRole('link', { name: /Vault/ }).click()
+  await expect(page).toHaveURL(/\/vault\/$/)
+  const entry = page.getByRole('link', { name: /Ferris Wheeljay/ })
+  await expect(entry).toHaveAttribute('href', '/vault/ferris-wheeljay/')
+  await expect(entry).toContainText('Passcode required')
+  await entry.focus()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(reviewOrigin)
+  await page.goBack()
+  await expect(page).toHaveURL(/\/vault\/$/)
+  await expect(entry).toBeVisible()
+})
+
 test('manual playback on mobile selects the 1080p film without preloading it', async ({
   page,
 }) => {

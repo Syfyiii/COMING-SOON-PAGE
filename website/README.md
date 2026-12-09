@@ -22,7 +22,7 @@ For visual captures, run `npm run preview -- --host 127.0.0.1 --port 5180`, then
 
 ## Release and rollback
 
-`.github/workflows/website.yml` installs locked dependencies, runs lint/unit checks, builds ten HTML pages, tests the compiled output, and deploys `dist/` from main. Pull requests run checks without deployment. Pages must use **GitHub Actions** as its publishing source.
+`.github/workflows/website.yml` installs locked dependencies, runs lint/unit checks, builds the public pages, tests the compiled output, and deploys `dist/` from main. Pull requests run checks without deployment. Pages must use **GitHub Actions** as its publishing source.
 
 The build preserves the root `CNAME`, `.nojekyll`, and `ms84754140.txt`. `/release.json` records the source SHA and build time. No DNS or email routing change is required. For rollback, revert the release commit and let the same workflow rebuild and test it. The pre-reinforcement root static files and the original editable source remain preserved; do not edit those copies for future releases.
 
@@ -49,7 +49,9 @@ Keep data with its owner, use named components, preserve native dialog focus/scr
 
 ## Public pages
 
-`/`, `/about/`, `/people/`, `/work/`, `/services/`, `/services/ai-call-center/`, `/services/growth-packages/` and the three existing policy URLs contain HTML without JavaScript. Old `/#/...` links remain supported. Each canonical page has metadata, a social image and factual Organization data. Sitemap and robots files are generated from the same route inventory.
+`/`, `/about/`, `/people/`, `/work/`, `/services/`, `/services/ai-call-center/`, `/services/growth-packages/`, `/vault/` and the three existing policy URLs contain HTML without JavaScript. Old `/#/...` links remain supported. Each canonical page has metadata, a social image and factual Organization data. Sitemap and robots files are generated from the same route inventory.
+
+The Vault lists creators publicly. Its shareable `/vault/ferris-wheeljay/` link opens Ferris Wheeljay’s existing Vercel review in the same tab. That server verifies the passcode and serves the private portfolio and media. The Pages build contains only the listing and the link.
 
 The homepage packages panel remains removed. Approved staff biographies and case-study outcomes are still required; existing gaps are labeled honestly.
 

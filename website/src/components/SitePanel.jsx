@@ -5,6 +5,7 @@ import { AboutPanel } from './chapters/AboutPanel'
 import { PeoplePanel } from './chapters/PeoplePanel'
 import { WorkPanel } from './chapters/WorkPanel'
 import { ServicesPanel } from './chapters/ServicesPanel'
+import { VaultPanel } from './chapters/VaultPanel'
 import { LegalContent } from './LegalContent'
 import { panelLinks } from '../usePanelRoute'
 import { contact } from '../contact'
@@ -126,6 +127,7 @@ export function SitePanel({
               onNavigate={onNavigate}
             />
           )}
+          {route.key === 'vault' && <VaultPanel />}
           {isLegal && <LegalContent type={route.key} onNavigate={onNavigate} />}
           <footer className="chapter-footer">
             <span>DNAgency LLC</span>
