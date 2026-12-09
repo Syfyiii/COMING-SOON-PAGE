@@ -46,7 +46,7 @@ test('site and policy contact links use the current support details', async ({
   }
 })
 
-test('the four menu destinations have distinct panels and preserve home scroll', async ({
+test('menu destinations have distinct panels and preserve home scroll', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -59,6 +59,7 @@ test('the four menu destinations have distinct panels and preserve home scroll',
     ['Staff & Influencers', 'Different perspectives. Shared ambition.'],
     ['Past Work', 'See the connection.'],
     ['Services', 'The right next move.'],
+    ['Vault', 'Vault'],
   ]) {
     const trigger = nav.getByRole('link', { name: label, exact: true })
     await trigger.click()
@@ -200,6 +201,7 @@ test('all chapters and policy panels fit small and large screens and pass access
       'work',
       'services/ai',
       'services/plans',
+      'vault',
       'privacy',
       'terms',
       'sms',

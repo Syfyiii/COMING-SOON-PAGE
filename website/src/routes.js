@@ -51,6 +51,13 @@ export const pages = [
       'Compare DNA Launch, Presence, Momentum, Authority and Icon marketing packages, with clear monthly pricing and setup scope.',
   },
   {
+    path: '/vault/',
+    route: { key: 'vault' },
+    title: 'Creator Vault | Digital Natives Agency',
+    description:
+      'Find Ferris Wheeljay’s UGC portfolio in the DNA Vault. Use your passcode to view his work.',
+  },
+  {
     path: '/privacy.html',
     route: { key: 'privacy' },
     title: 'Privacy Policy | DNA',

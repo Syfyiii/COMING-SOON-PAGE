@@ -7,6 +7,7 @@ export const panelLinks = [
   { key: 'people', label: 'Staff & Influencers', subtitle: 'In the world' },
   { key: 'work', label: 'Past Work', subtitle: 'Selected perspectives' },
   { key: 'services', label: 'Services', subtitle: 'Your next move' },
+  { key: 'vault', label: 'Vault', subtitle: 'Creator portfolios' },
 ]
 
 export function usePanelRoute(initialRoute) {
